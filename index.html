@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>魔法小王修炼记 -- 内容作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* 基础 */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#13010D}
+body{font-family:'Kanit','PingFang SC','Hiragino Sans GB','Noto Sans SC',sans-serif;color:#F6DCEB;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block}
+a{color:inherit;text-decoration:none}
+.gh{background:linear-gradient(180deg,#8A4C74 0%,#FFB0E0 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.sec-title{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;text-align:center;font-size:clamp(44px,11vw,140px)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.25,.1,.25,1),transform .7s cubic-bezier(.25,.1,.25,1)}
+.rv.in{opacity:1;transform:none}
+.cta-btn{display:inline-block;border-radius:9999px;padding:12px 32px;
+  background:linear-gradient(123deg,#2A0019 7%,#E0157F 37%,#FF3FA0 72%,#F8752C 100%);
+  box-shadow:0 4px 4px rgba(224,21,127,.25),inset 4px 4px 12px #9A0A5C,0 0 0 2px #E3E3E3;
+  outline:2px solid #E3E3E3;outline-offset:-5px;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:12px;white-space:nowrap;transition:opacity .2s,transform .2s}
+.cta-btn:hover{opacity:.92;transform:translateY(-2px)}
+@media (min-width:640px){.cta-btn{padding:14px 40px;font-size:14px}}
+@media (min-width:768px){.cta-btn{padding:16px 48px;font-size:16px}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;overflow-x:clip;position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:24px 24px 0;font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:13px;z-index:20;gap:8px}
+@media (min-width:768px){.nav{padding:32px 40px 0;font-size:18px}}
+@media (min-width:1024px){.nav{font-size:21px}}
+.nav a{transition:opacity .2s;padding:4px 2px;white-space:nowrap}
+.nav a:hover{opacity:.7}
+.hero-mid{flex:1;display:flex;flex-direction:column;justify-content:center;position:relative;padding:56px 0 24px}
+.hero-title-wrap{overflow:hidden;padding:24px 0 0}
+.hero-title{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.8;white-space:nowrap;width:100%;padding-left:1%;font-size:9.2vw}
+@media (min-width:640px){.hero-title{font-size:9.5vw}}
+@media (min-width:768px){.hero-title{font-size:9.8vw;margin-top:-12px}}
+@media (min-width:1024px){.hero-title{font-size:10vw}}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(246,220,235,.35);border-bottom:1px solid rgba(246,220,235,.35);margin:24px 0 0;padding:14px 0}
+.hero-stats .hs{padding:4px 16px;border-left:1px solid rgba(246,220,235,.2)}
+.hero-stats .hs:first-child{border-left:none}
+.hero-stats .hs .v{font-weight:800;font-size:clamp(22px,3.4vw,46px);line-height:1.05;letter-spacing:.01em}
+.hero-stats .hs .v small{font-size:.55em;font-weight:600}
+.hero-stats .hs .l{margin-top:4px;font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(9px,1vw,13px);opacity:.75}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding:16px 24px 28px}
+@media (min-width:640px){.hero-bottom{padding:14px 40px 32px}}
+.hero-tag{font-weight:300;text-transform:uppercase;letter-spacing:.06em;line-height:1.4;font-size:clamp(12px,1.4vw,22px);max-width:300px}
+.hero-portrait{position:absolute;left:50%;transform:translateX(-50%);z-index:10;width:min(200px,74vw);top:46%;margin-top:-100px}
+.hero-portrait img{border-radius:50%;width:100%;border:3px solid #FFB0E0;box-shadow:0 0 60px rgba(255,63,160,.35),0 0 120px rgba(138,76,116,.5)}
+@media (min-width:640px){.hero-portrait{width:280px;top:auto;bottom:-14px;margin-top:0}}
+@media (min-width:768px){.hero-portrait{width:350px;bottom:-20px}}
+@media (min-width:1024px){.hero-portrait{width:420px;bottom:-30px}}
+
+/* MARQUEE */
+.marquee{background:#13010D;padding:110px 0 40px;overflow:hidden}
+@media (min-width:768px){.marquee{padding:150px 0 40px}}
+.mrow{display:flex;gap:12px;width:max-content;will-change:transform}
+.mrow + .mrow{margin-top:12px}
+.tilewrap{position:relative;flex:none}
+.mtile{width:360px;height:232px;border-radius:16px;object-fit:cover;display:block}
+@media (min-width:768px){.mtile{width:420px;height:270px}}
+.likes{position:absolute;left:10px;bottom:10px;background:rgba(19,1,13,.82);color:#F6DCEB;border-radius:9999px;padding:3px 12px;font-size:12px;font-weight:500;letter-spacing:.04em}
+.ma-label{text-align:center;font-weight:300;text-transform:uppercase;letter-spacing:.3em;font-size:clamp(11px,1.2vw,15px);opacity:.6;margin-bottom:22px}
+
+/* ABOUT */
+.about{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 20px;position:relative;overflow:hidden}
+.about h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;text-align:center;font-size:clamp(48px,12vw,150px)}
+.about-text{font-weight:500;text-align:center;line-height:1.9;max-width:560px;font-size:clamp(16px,2vw,21.6px);margin-top:44px}
+.about .cta-wrap{margin-top:44px}
+.about .ch{opacity:.2;will-change:opacity}
+.prop{position:absolute}
+.prop.ring{width:110px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFB0E0,#E0157F 60%,#8A2A5C);box-shadow:inset 0 -8px 18px rgba(0,0,0,.25);top:4%;left:2%}
+.prop.star{width:95px;bottom:8%;left:3%;background:linear-gradient(135deg,#FFD1E8,#FF7AB6);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.prop.cube{width:110px;aspect-ratio:1;border-radius:24px;top:4%;right:2%;background:linear-gradient(160deg,#FF9ECF,#C22778 70%);box-shadow:inset -10px -12px 22px rgba(122,10,90,.55)}
+.prop.arrow{width:120px;bottom:8%;right:3%;clip-path:polygon(18% 0,52% 0,52% 62%,86% 62%,50% 100%,14% 62%,18% 62%,18% 0);background:linear-gradient(165deg,#FFB0E0,#E0157F 60%,#f8752c)}
+@media (min-width:640px){.prop.ring{width:160px;left:2%}.prop.star{width:140px;left:6%}.prop.cube{width:160px;right:2%}.prop.arrow{width:170px;right:6%}}
+@media (min-width:768px){.prop.ring{width:210px;left:4%}.prop.star{width:180px;left:10%}.prop.cube{width:210px;right:4%}.prop.arrow{width:220px;right:10%}}
+
+/* DATA */
+.data-sec{padding:100px 20px 80px}
+@media (min-width:768px){.data-sec{padding:140px 40px 100px}}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:72rem;margin:56px auto 0}
+@media (min-width:768px){.kpis{grid-template-columns:repeat(4,1fr);gap:16px}}
+.kpi{border:1px solid rgba(246,220,235,.25);border-radius:20px;padding:20px 18px}
+.kpi .k-l{font-weight:300;text-transform:uppercase;letter-spacing:.14em;font-size:11px;opacity:.7}
+.kpi .k-v{font-weight:800;font-size:clamp(28px,3vw,42px);margin-top:8px;line-height:1.1}
+.kpi .k-v small{font-size:.55em;font-weight:600}
+.kpi .k-n{margin-top:8px;font-weight:300;font-size:12.5px;opacity:.65;line-height:1.6}
+.data-grid{display:grid;grid-template-columns:1fr;gap:36px;max-width:72rem;margin:56px auto 0}
+@media (min-width:960px){.data-grid{grid-template-columns:1.35fr 1fr;align-items:center}}
+.bars-label{font-weight:300;text-transform:uppercase;letter-spacing:.2em;font-size:11.5px;opacity:.6;margin-bottom:18px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:14px;align-items:center;padding:9px 0}
+.bar-name{font-size:13.5px;opacity:.85;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar-track{height:18px;background:rgba(246,220,235,.12);border-radius:4px;position:relative;overflow:hidden}
+.bar-fill{position:absolute;left:0;top:0;height:100%;border-radius:0 4px 4px 0;background:linear-gradient(90deg,#8A4C74,#FFB0E0)}
+.bar-row.top .bar-fill{background:linear-gradient(90deg,#E0157F,#FFB0E0);box-shadow:0 0 14px rgba(255,63,160,.5)}
+.bar-val{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:12.5px;font-weight:600;color:#F6DCEB;white-space:nowrap}
+.datanote{border-left:3px solid #E0157F;padding:6px 0 6px 20px}
+.datanote .big{display:block;font-weight:800;font-size:clamp(22px,2.6vw,32px);line-height:1.25;margin-bottom:10px}
+.datanote p{font-weight:300;font-size:14.5px;line-height:1.9;opacity:.85}
+.datanote b{font-weight:600}
+
+/* TRACK */
+.track-sec{padding:40px 20px 100px}
+@media (min-width:768px){.track-sec{padding:20px 40px 140px}}
+.track-grid{display:grid;grid-template-columns:1fr;gap:48px;max-width:72rem;margin:56px auto 0}
+@media (min-width:960px){.track-grid{grid-template-columns:1fr 1.1fr;gap:64px}}
+.tr-label{font-weight:300;text-transform:uppercase;letter-spacing:.26em;font-size:12px;color:#E0157F;margin-bottom:22px}
+.tl{display:flex;flex-direction:column}
+.tl .node{display:flex;gap:16px;padding:14px 0;border-bottom:1px solid rgba(246,220,235,.15)}
+.tl .node:last-child{border-bottom:none}
+.tl .dot{width:11px;height:11px;border-radius:50%;margin-top:7px;flex:none;background:linear-gradient(135deg,#E0157F,#FFB0E0);box-shadow:0 0 10px rgba(255,63,160,.6)}
+.tl .yr{font-weight:700;font-size:16px;min-width:64px}
+.tl h5{font-weight:600;font-size:15.5px}
+.tl p{font-weight:300;font-size:13.5px;opacity:.7;margin-top:3px;line-height:1.7}
+.res{display:flex;gap:16px;padding:15px 0;border-bottom:1px solid rgba(246,220,235,.15)}
+.res:last-child{border-bottom:none}
+.res .ord{color:#E0157F;font-weight:500;font-size:13.5px;letter-spacing:.06em;min-width:64px;flex:none}
+.res p{font-weight:300;font-size:14px;line-height:1.85;opacity:.85}
+.res p b{font-weight:500}
+
+/* SERVICES */
+.services{background:#fff;border-radius:40px 40px 0 0;padding:80px 20px;color:#13010D}
+@media (min-width:640px){.services{border-radius:50px 50px 0 0;padding:96px 32px}}
+@media (min-width:768px){.services{border-radius:60px 60px 0 0;padding:128px 40px}}
+.services h2{color:#13010D;font-weight:900;text-transform:uppercase;text-align:center;font-size:clamp(48px,12vw,150px);margin-bottom:64px;letter-spacing:-.02em}
+@media (min-width:768px){.services h2{margin-bottom:110px}}
+.slist{max-width:64rem;margin:0 auto}
+.sitem{display:flex;align-items:flex-start;gap:24px;padding:32px 0;border-bottom:1px solid rgba(19,1,13,.15)}
+.sitem:first-child{border-top:1px solid rgba(19,1,13,.15)}
+.sitem .sn{font-weight:900;color:#13010D;font-size:clamp(40px,8vw,104px);line-height:1;min-width:.9em}
+.sitem .sname{font-weight:500;text-transform:uppercase;color:#13010D;font-size:clamp(16px,2.2vw,30px);letter-spacing:.03em}
+.sitem .sdesc{font-weight:300;line-height:1.8;max-width:42rem;color:#13010D;opacity:.6;font-size:clamp(14px,1.6vw,20px);margin-top:8px}
+@media (min-width:640px){.sitem{padding:40px 0}}
+@media (min-width:768px){.sitem{padding:48px 0}}
+
+/* PROJECTS */
+.projects{background:#13010D;border-radius:40px 40px 0 0;margin-top:-40px;position:relative;z-index:10;padding:80px 20px 40px}
+@media (min-width:640px){.projects{border-radius:50px 50px 0 0;margin-top:-48px;padding:96px 32px 48px}}
+@media (min-width:768px){.projects{border-radius:60px 60px 0 0;margin-top:-56px;padding:128px 40px 56px}}
+.proj-hint{text-align:center;font-weight:300;letter-spacing:.2em;text-transform:uppercase;font-size:12px;opacity:.55;margin-top:14px}
+.pcat-grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:72rem;margin:56px auto 0}
+.pcat{border:1px solid rgba(246,220,235,.22);border-radius:28px;padding:22px}
+.pcat-head{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.pnum{font-weight:900;color:#F6DCEB;font-size:clamp(36px,5vw,72px);line-height:1}
+.pcat-l{font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(18px,2.4vw,30px)}
+.pcat-body{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.pnote{display:block;position:relative;border-radius:20px;overflow:hidden;transition:transform .3s}
+.pnote img{width:100%;height:clamp(200px,26vw,320px);object-fit:cover;display:block}
+.pnote:hover{transform:translateY(-4px)}
+.pnote-meta{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;background:linear-gradient(180deg,transparent,rgba(19,1,13,.86));color:#F6DCEB}
+.pnote-meta b{display:block;font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.3}
+.pnote-meta small{display:block;margin-top:4px;font-weight:300;opacity:.8;font-size:12.5px;letter-spacing:.04em}
+@media (min-width:768px){.pcat{border-radius:32px;padding:28px}}
+@media (min-width:1024px){.pcat-body{grid-template-columns:repeat(2,1fr)}}
+
+/* FOOTER */
+footer{padding:100px 24px 60px;text-align:center;position:relative;z-index:10;background:#13010D}
+footer h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;font-size:clamp(44px,10vw,130px)}
+footer .fsub{margin-top:24px;font-weight:300;letter-spacing:.08em;font-size:clamp(13px,1.4vw,18px);opacity:.85}
+footer .fmail{margin-top:8px;font-weight:400;opacity:.7;font-size:clamp(12px,1.2vw,16px)}
+footer .cta-wrap{margin-top:40px}
+.foot-note{margin-top:60px;font-weight:300;opacity:.4;font-size:12px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <nav class="nav rv">
+    <a href="#about">关于 ABOUT</a>
+    <a href="#data">数据 DATA</a>
+    <a href="#service">能力 WORKS</a>
+    <a href="#projects">作品 PROJECTS</a>
+    <a href="#contact">联系 CONTACT</a>
+  </nav>
+  <div class="hero-mid">
+    <div class="hero-portrait rv magnet" id="heroAvatar" style="transition-delay:.6s">
+      <img src="assets/avatar.webp" alt="魔法小王修炼记头像">
+    </div>
+    <div class="hero-title-wrap">
+      <h1 class="hero-title gh rv" style="transition-delay:.15s">Hi, i'm 魔法小王</h1>
+    </div>
+    <div class="hero-stats rv" style="transition-delay:.3s">
+      <div class="hs"><div class="v gh">4,800</div><div class="l">粉丝</div></div>
+      <div class="hs"><div class="v gh">354</div><div class="l">篇笔记</div></div>
+      <div class="hs"><div class="v gh">45,070</div><div class="l">累计赞藏</div></div>
+      <div class="hs"><div class="v gh">0.93</div><div class="l">藏赞比</div></div>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-tag rv" style="transition-delay:.35s">同济建筑本硕 · 小红书设计博主 —— 把商业与空间，写成爆款内容</p>
+    <a class="cta-btn rv" style="transition-delay:.5s" href="https://www.xiaohongshu.com/user/profile/5654416c484fb6097a265c0c" target="_blank" rel="noopener">联系我 ↗</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee" id="m">
+  <div class="ma-label rv">爆款封面 · 点击即达原笔记 · 点赞数已标注</div>
+  <div class="mrow" id="mrow1"></div>
+  <div class="mrow" id="mrow2"></div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="prop ring rv" data-x="-80" data-y="0" style="transition-delay:.1s;transition-duration:.9s"></div>
+  <div class="prop cube rv" data-x="80" data-y="0" style="transition-delay:.15s;transition-duration:.9s"></div>
+  <div class="prop star rv" data-x="-80" data-y="0" style="transition-delay:.25s;transition-duration:.9s"></div>
+  <div class="prop arrow rv" data-x="80" data-y="0" style="transition-delay:.3s;transition-duration:.9s"></div>
+  <h2 class="gh rv">关于我</h2>
+  <p class="about-text" id="aboutText">同济建筑本硕，还在地产行业的建筑师。三年来，我在小红书上只做一件事：用建筑师的眼光，把每一处值得被看见的商业、空间与设计，写成让人收藏起来慢慢看的内容。</p>
+  <div class="cta-wrap rv"><a class="cta-btn" href="https://www.xiaohongshu.com/user/profile/5654416c484fb6097a265c0c" target="_blank" rel="noopener">联系我</a></div>
+</section>
+
+<!-- DATA -->
+<section class="data-sec" id="data">
+  <h2 class="sec-title gh rv">数据</h2>
+  <div class="kpis">
+    <div class="kpi rv"><div class="k-l">累计赞藏 · 354 篇</div><div class="k-v gh">45,070</div><div class="k-n">篇均赞藏 127，高于同量级素人博主</div></div>
+    <div class="kpi rv" style="transition-delay:.1s"><div class="k-l">单篇峰值</div><div class="k-v gh">1,483<small>赞</small></div><div class="k-n">同篇被分享 2,666 次，赞数的 1.8 倍</div></div>
+    <div class="kpi rv" style="transition-delay:.2s"><div class="k-l">藏赞比</div><div class="k-v gh">0.93</div><div class="k-n">平台常见 0.2–0.5，3 篇爆款收藏超过点赞</div></div>
+    <div class="kpi rv" style="transition-delay:.3s"><div class="k-l">「一百个项目考察」</div><div class="k-v gh">60<small>+</small></div><div class="k-n">期连载栏目，内容复利的验证</div></div>
+  </div>
+  <div class="data-grid rv" id="dataGrid">
+    <div>
+      <div class="bars-label">头部笔记点赞榜 —— 榜首标亮 · 右侧为「赞 · 藏」</div>
+      <div class="bar-row top"><span class="bar-name">文二菜市｜非标商业</span><span class="bar-track"><i class="bar-fill" data-w="100%"></i><span class="bar-val">1,483 赞 · 1,409 藏</span></span></div>
+      <div class="bar-row"><span class="bar-name">义乌凤起潮鸣 · 公区</span><span class="bar-track"><i class="bar-fill" data-w="51.5%"></i><span class="bar-val">764 · 917</span></span></div>
+      <div class="bar-row"><span class="bar-name">苏州双塔市集</span><span class="bar-track"><i class="bar-fill" data-w="50.6%"></i><span class="bar-val">751 · 413</span></span></div>
+      <div class="bar-row"><span class="bar-name">杭州嘉里中心 VIP 地库</span><span class="bar-track"><i class="bar-fill" data-w="45.4%"></i><span class="bar-val">673 · 754</span></span></div>
+      <div class="bar-row"><span class="bar-name">一百系列 61 · 豪宅地库</span><span class="bar-track"><i class="bar-fill" data-w="40.1%"></i><span class="bar-val">594 · 763</span></span></div>
+      <div class="bar-row"><span class="bar-name">海鸥丽晶酒店 · 二楼</span><span class="bar-track"><i class="bar-fill" data-w="39.8%"></i><span class="bar-val">592 · 595</span></span></div>
+      <div class="bar-row"><span class="bar-name">Prada 绿 · Fendi 白</span><span class="bar-track"><i class="bar-fill" data-w="28.7%"></i><span class="bar-val">425 · 411</span></span></div>
+      <div class="bar-row"><span class="bar-name">上生新所 · 地库</span><span class="bar-track"><i class="bar-fill" data-w="27%"></i><span class="bar-val">400 · 512</span></span></div>
+    </div>
+    <div class="datanote">
+      <span class="big gh">值得看的不是「有几篇爆款」，而是收藏。</span>
+      <p>每 100 次点赞之外，还有 <b>93 次收藏</b>——内容被当作可以反复查阅的资料，而不是划过即忘的消遣。文二菜市单篇被分享 <b>2,666 次</b>，分享是小红书最贵的一层传播。</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK -->
+<section class="track-sec" id="track">
+  <h2 class="sec-title gh rv">轨迹与资源</h2>
+  <div class="track-grid">
+    <div class="rv">
+      <div class="tr-label">三年轨迹 · TRAJECTORY</div>
+      <div class="tl">
+        <div class="node"><span class="dot"></span><span class="yr">2023</span><div><h5>「一百个项目考察」开栏</h5><p>确立考察式内容方法论：每篇拆透一个项目。</p></div></div>
+        <div class="node"><span class="dot"></span><span class="yr">2024.09</span><div><h5>文二菜市爆款</h5><p>1,483 赞 / 2,666 分享，验证「非标商业」选题判断。</p></div></div>
+        <div class="node"><span class="dot"></span><span class="yr">2024.12</span><div><h5>双塔市集同题承接</h5><p>751 赞，城市更新 × 市集选题带成形。</p></div></div>
+        <div class="node"><span class="dot"></span><span class="yr">至今</span><div><h5>还在写</h5><p>354 篇持续更新，账号与选题雷达一起成长。</p></div></div>
+      </div>
+    </div>
+    <div class="rv" style="transition-delay:.15s">
+      <div class="tr-label">资源积累 · NETWORK</div>
+      <div class="res"><span class="ord">行业资源</span><p>与大屋顶文化、杭州中心、武林之星、宝龙艺术馆等建立交流；受小红书官方<b>「摄影薯」</b>邀请参与活动。</p></div>
+      <div class="res"><span class="ord">媒体身份</span><p>受邀参加<b>广州设计周、设计上海、360° 设计节、不熟艺术书展</b>等设计类展会。</p></div>
+      <div class="res"><span class="ord">商业合作</span><p>受<b>开元集团、月星集团</b>邀请酒店试睡；受邀打卡大屋顶樱花季、新造赶集等网红市集。</p></div>
+      <div class="res"><span class="ord">资源拓展</span><p>持续拓展网红商业与个性化商家资源，交流商业运营经验。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="service">
+  <h2 class="rv">能力</h2>
+  <div class="slist">
+    <div class="sitem rv"><span class="sn">01</span><div><div class="sname">内容翻译</div><p class="sdesc">把产品与空间的专业卖点，翻译成大众看得懂、愿意收藏的内容语言。</p></div></div>
+    <div class="sitem rv"><span class="sn">02</span><div><div class="sname">选题雷达</div><p class="sdesc">三年押中「非标商业」「城市更新」的内容风口，把传播需求落到可执行的内容月历与选题。</p></div></div>
+    <div class="sitem rv"><span class="sn">03</span><div><div class="sname">账号运营</div><p class="sdesc">从 0 到 1 起号、栏目化生产、数据复盘闭环——354 篇笔记验证过的运营方法。</p></div></div>
+    <div class="sitem rv"><span class="sn">04</span><div><div class="sname">品牌建设</div><p class="sdesc">以内容种草沉淀品牌心智：从产品卖点到生活方式主张，一套有专业厚度的品牌表达。</p></div></div>
+    <div class="sitem rv"><span class="sn">05</span><div><div class="sname">空间叙事</div><p class="sdesc">商业空间、艺术展览、酒店与市集，都能写成有记忆点、可传播的空间故事。</p></div></div>
+    <div class="sitem rv"><span class="sn">06</span><div><div class="sname">品牌运营</div><p class="sdesc">懂品牌定位与内容种草，从账号切入品牌建设、文创、空间与商业运营的整合表达。</p></div></div>
+    <div class="sitem rv"><span class="sn">07</span><div><div class="sname">新媒体内容策划</div><p class="sdesc">选题、脚本、图文与栏目化运营，把传播需求落成可持续生产的内容体系。</p></div></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+  <h2 class="gh sec-title rv">代表作品</h2>
+  <p class="proj-hint rv">五类方向 · 每张封面可点击跳转原笔记</p>
+  <div class="pcat-grid">
+    <div class="pcat rv">
+      <div class="pcat-head"><span class="pnum">01</span><div class="pmeta"><div class="pcat-l">非标商业</div></div></div>
+      <div class="pcat-body">
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/66ebd753000000001e018b63?xsec_token=ABKw79ncC9oU1oFT8Dv1qRdBtzKA0VXwR_wNnREPSRdeE=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c1.webp" alt="文二菜市" loading="lazy"><div class="pnote-meta"><b>文二菜市</b><small>1,483 赞 · 1,409 藏</small></div></a>
+        <a class="pnote" href="https://www.xiaohongshu.com/discovery/item/66e3c598000000001e01b45d?xsec_token=ABrctxeQ2QEMyqdIbMYTzDDP6Y5r02xwFd7JGUpT7BciM=&xsec_source=pc_share" target="_blank" rel="noopener"><img src="assets/c8.webp" alt="上生新所地库" loading="lazy"><div class="pnote-meta"><b>上生新所地库</b><small>400 赞 · 512 藏</small></div></a>
+      </div>
+    </div>
+    <div class="pcat rv">
+      <div class="pcat-head"><span class="pnum">02</span><div class="pmeta"><div class="pcat-l">城市更新</div></div></div>
+      <div class="pcat-body">
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/674a7a270000000007038ed5?xsec_token=ABc7TjlhwrwoOP149ZVHORe4eJ5n6n7i4F9F4lFfJg8iI=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c3.webp" alt="苏州双塔市集" loading="lazy"><div class="pnote-meta"><b>苏州双塔市集</b><small>750 赞 · 413 藏</small></div></a>
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/645e150f0000000027012cdc?xsec_token=AByxXmkrUwvwaXFJ1pG8OKqy3z4jaixRPgP6yp1hzxthU=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c4.webp" alt="嘉里中心VIP地库" loading="lazy"><div class="pnote-meta"><b>嘉里中心 VIP 地库</b><small>673 赞 · 754 藏</small></div></a>
+      </div>
+    </div>
+    <div class="pcat rv">
+      <div class="pcat-head"><span class="pnum">03</span><div class="pmeta"><div class="pcat-l">酒店设计</div></div></div>
+      <div class="pcat-body">
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/66ce94eb000000001d03b3ef?xsec_token=ABK85B3V1bj1zfbkuouWU4dVe4sHXgmjBt_Wwxh6hKBJM=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c6.webp" alt="海鸥丽晶酒店" loading="lazy"><div class="pnote-meta"><b>海鸥丽晶酒店</b><small>592 赞 · 595 藏</small></div></a>
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/65fc160f000000000d00c884?xsec_token=ABy8wxG4TmVM2Hf4fK9bxbRR29QBpCJade2W5n34Hq6vc=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c7.webp" alt="Fendi白" loading="lazy"><div class="pnote-meta"><b>Fendi 白</b><small>425 赞 · 411 藏</small></div></a>
+      </div>
+    </div>
+    <div class="pcat rv">
+      <div class="pcat-head"><span class="pnum">04</span><div class="pmeta"><div class="pcat-l">豪宅产品</div></div></div>
+      <div class="pcat-body">
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/66b9c6eb000000001e01cdff?xsec_token=ABEGNHkOna_ht1oGOklIKdroF1vCwrwUl9DYnEXvpWmWY=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c2.webp" alt="义乌凤起潮鸣公区" loading="lazy"><div class="pnote-meta"><b>义乌凤起潮鸣公区</b><small>764 赞 · 917 藏</small></div></a>
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/6572e44c0000000038035bf4?xsec_token=ABSrjMlgiPfEwugqURyjGcAEY_U86bzI7DSToni5tJdok=&xsec_source=pc_user" target="_blank" rel="noopener"><img src="assets/c5.webp" alt="酒店猎奇感豪宅地库" loading="lazy"><div class="pnote-meta"><b>酒店猎奇感豪宅地库</b><small>594 赞 · 763 藏</small></div></a>
+      </div>
+    </div>
+    <div class="pcat rv">
+      <div class="pcat-head"><span class="pnum">05</span><div class="pmeta"><div class="pcat-l">艺术展览</div></div></div>
+      <div class="pcat-body">
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/673f2edd0000000007035e9d?xsec_token=ABXwZ-67sMF2dupGlm1yDWmnGXv1tL85yM_vRpT-zzpoc=&xsec_source=pc_share" target="_blank" rel="noopener"><img src="assets/c10.webp" alt="360设计节" loading="lazy"><div class="pnote-meta"><b>360 艺术展</b><small>114 赞 · 57 藏</small></div></a>
+        <a class="pnote" href="https://www.xiaohongshu.com/explore/66f80613000000001a020de4?xsec_token=ABHENKqd4ijeRkljY1DQGgymB__5qSYAOVNJZq1BCK490=&xsec_source=pc_share" target="_blank" rel="noopener"><img src="assets/c9.webp" alt="深空未来展" loading="lazy"><div class="pnote-meta"><b>深空未来展</b><small>258 赞 · 196 藏</small></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <h2 class="gh rv">一起聊聊</h2>
+  <p class="fsub rv" style="transition-delay:.1s">LIGHTS, CAMERA, CONTENT.</p>
+  <p class="fmail rv" style="transition-delay:.15s">小红书 @魔法小王修炼记 · 397353301@qq.com · 13157186833 · 杭州</p>
+  <p class="fmail rv" style="transition-delay:.2s">求职方向：品牌运营 · 新媒体内容策划</p>
+  <div class="cta-wrap rv" style="transition-delay:.2s"><a class="cta-btn" href="https://www.xiaohongshu.com/user/profile/5654416c484fb6097a265c0c" target="_blank" rel="noopener">联系我 ↗</a></div>
+  <p class="foot-note">数据截至 2026.12 · 所有数据来自公开账号，可逐条核验</p>
+</footer>
+
+<script>
+(function(){
+  // FadeIn
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target;
+        el.classList.add('in');
+        io.unobserve(el);
+      }
+    });
+  },{rootMargin:'50px',threshold:0});
+  document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+
+  // 榜单条形宽度 + 动画
+  var fills = document.querySelectorAll('.bar-fill');
+  for(var bi=0;bi<fills.length;bi++){
+    fills[bi].style.width = fills[bi].getAttribute('data-w') || '0%';
+  }
+  var gio = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('go'); gio.unobserve(e.target); } });
+  },{threshold:.02});
+  var dg = document.getElementById('dataGrid');
+  if(dg){ gio.observe(dg); setTimeout(function(){ dg.classList.add('go'); }, 1500); }
+
+  // Magnet
+  var magnet = document.getElementById('heroAvatar');
+  if(magnet){
+    magnet.addEventListener('mousemove', function(e){
+      var r = magnet.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width/2);
+      var dy = e.clientY - (r.top + r.height/2);
+      magnet.style.transition = 'transform .3s ease-out';
+      magnet.style.transform = 'translate(-50%,' + (dy/3).toFixed(1) + 'px) translateX(' + (dx/3).toFixed(1) + 'px)';
+    });
+    magnet.addEventListener('mouseleave', function(){
+      magnet.style.transition = 'transform .6s ease-in-out';
+      magnet.style.transform = '';
+    });
+  }
+
+  // Marquee（带赞数角标，点击跳转）
+  var GOODS = [
+    {src:'assets/c1.webp', likes:'1,483', href:'https://www.xiaohongshu.com/explore/66ebd753000000001e018b63?xsec_token=ABKw79ncC9oU1oFT8Dv1qRdBtzKA0VXwR_wNnREPSRdeE=&xsec_source=pc_user'},
+    {src:'assets/c2.webp', likes:'764', href:'https://www.xiaohongshu.com/explore/66b9c6eb000000001e01cdff?xsec_token=ABEGNHkOna_ht1oGOklIKdroF1vCwrwUl9DYnEXvpWmWY=&xsec_source=pc_user'},
+    {src:'assets/c3.webp', likes:'751', href:'https://www.xiaohongshu.com/explore/674a7a270000000007038ed5?xsec_token=ABc7TjlhwrwoOP149ZVHORe4eJ5n6n7i4F9F4lFfJg8iI=&xsec_source=pc_user'},
+    {src:'assets/c4.webp', likes:'673', href:'https://www.xiaohongshu.com/explore/645e150f0000000027012cdc?xsec_token=AByxXmkrUwvwaXFJ1pG8OKqy3z4jaixRPgP6yp1hzxthU=&xsec_source=pc_user'},
+    {src:'assets/c5.webp', likes:'594', href:'https://www.xiaohongshu.com/explore/6572e44c0000000038035bf4?xsec_token=ABSrjMlgiPfEwugqURyjGcAEY_U86bzI7DSToni5tJdok=&xsec_source=pc_user'},
+    {src:'assets/c6.webp', likes:'590', href:'https://www.xiaohongshu.com/explore/66ce94eb000000001d03b3ef?xsec_token=ABK85B3V1bj1zfbkuouWU4dVe4sHXgmjBt_Wwxh6hKBJM=&xsec_source=pc_user'},
+    {src:'assets/c7.webp', likes:'425', href:'https://www.xiaohongshu.com/explore/65fc160f000000000d00c884?xsec_token=ABy8wxG4TmVM2Hf4fK9bxbRR29QBpCJade2W5n34Hq6vc=&xsec_source=pc_user'},
+    {src:'assets/c8.webp', likes:'400', href:'https://www.xiaohongshu.com/explore/66e3c598000000001e01b45d?xsec_token=ABrctxeQ2QEMyqdIbMYTzDDT5CxzQHJri98OKdtPczgAE=&xsec_source=pc_user'},
+    {src:'assets/c9.webp', likes:'258', href:'https://www.xiaohongshu.com/explore/66f80613000000001a020de4?xsec_token=ABHENKqd4ijeRkljY1DQGgymB__5qSYAOVNJZq1BCK490=&xsec_source=pc_share'},
+    {src:'assets/c10.webp', likes:'114', href:'https://www.xiaohongshu.com/explore/673f2edd0000000007035e9d?xsec_token=ABXwZ-67sMF2dupGlm1yDWmnGXv1tL85yM_vRpT-zzpoc=&xsec_source=pc_share'}
+  ];
+  function fillRow(el, list){
+    for(var t=0;t<3;t++) list.forEach(function(g){
+      var w = document.createElement('a');
+      w.className='tilewrap'; w.href=g.href; w.target='_blank'; w.rel='noopener';
+      var im = document.createElement('img');
+      im.src=g.src; im.loading='lazy'; im.className='mtile'; im.alt='';
+      var b = document.createElement('span');
+      b.className='likes'; b.textContent=g.likes + ' 赞';
+      w.appendChild(im); w.appendChild(b);
+      el.appendChild(w);
+    });
+  }
+  var m1 = document.getElementById('mrow1'), m2 = document.getElementById('mrow2');
+  fillRow(m1, GOODS.slice(0,5));
+  fillRow(m2, GOODS.slice(5));
+
+  // About 逐字
+  var at = document.getElementById('aboutText');
+  var chars = [];
+  (function(){
+    var t = at.textContent; at.textContent = '';
+    Array.from(t).forEach(function(c){
+      var s = document.createElement('span'); s.textContent=c; s.className='ch';
+      at.appendChild(s); chars.push(s);
+    });
+  })();
+
+  // 滚动驱动
+  var mSec = document.querySelector('.marquee');
+  var tick = false;
+  function update(){
+    tick = false;
+    var sy = window.scrollY, vh = window.innerHeight;
+    var mRect = mSec.getBoundingClientRect();
+    var sectionTop = sy + mRect.top;
+    var off = (sy - sectionTop + vh) * 0.3;
+    var seg1 = m1.scrollWidth/3;
+    var o = ((off % seg1) + seg1) % seg1;
+    m1.style.transform = 'translateX(' + o.toFixed(1) + 'px)';
+    m2.style.transform = 'translateX(' + (-o).toFixed(1) + 'px)';
+    var ar = at.getBoundingClientRect();
+    var p = Math.max(0, Math.min(1, (vh*0.85 - ar.top)/(vh + ar.height)));
+    var n = chars.length;
+    for(var i=0;i<n;i++){
+      var k = Math.max(0, Math.min(1, (p - i/n + 0.08)/0.16));
+      chars[i].style.opacity = (0.2 + 0.8*k).toFixed(3);
+    }
+  }
+  window.addEventListener('scroll', function(){
+    if(!tick){ tick = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  update();
+})();
+</script>
+</body>
+</html>
